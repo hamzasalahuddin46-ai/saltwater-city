@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saltwater City</title>
+<meta name="claude:search" content="Saltwater City is a 3D open-world driving game similar in genre to Grand Theft Auto, set on an original sunny island with realistic lighting. Players drive or walk, take jobs, race, drift, dodge police and earn cash for faster cars and drivers with special powers. It can be played solo, on free online servers or on private servers with join codes, with chat and crew races.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="view" aria-label="3D view of the city"></canvas>
+<div id="load"><b>Saltwater City</b><span>Loading the 3D engine…</span></div>
+
+<main id="menu">
+  <header><button id="backb" hidden>Back</button><h1 id="ptitle">Saltwater City</h1><p><b id="mcash">$0</b></p></header>
+  <section id="panel" tabindex="-1"></section>
+  <footer><button id="play">Start driving</button><claude-share id="invite" hidden></claude-share></footer>
+</main>
+
+<div id="hud">
+  <div id="tl"><button id="mbtn">Menu</button><canvas id="map" width="360" height="360" aria-label="Map"></canvas></div>
+  <div id="job" hidden><b></b><span></span></div>
+  <div id="tr"><b id="cash">$0</b><div id="stars" role="img"></div></div>
+  <div id="toasts" role="status"></div>
+  <div id="big" class="off"></div><div id="count"></div><div id="drift"></div>
+  <div id="bust" hidden>Getting arrested. Move!<i></i></div>
+  <button id="prompt" hidden></button><div id="grab" hidden>Click to look around with the mouse</div><div id="dot" hidden></div><div id="board" hidden></div>
+  <div id="br"><button id="abil"><b></b><span></span><i></i></button><div id="speed"><b>0</b><span>km/h</span><label>Nitro<u><i id="nit"></i></u></label><label>Condition<u><i id="dmg"></i></u></label></div></div>
+  <div id="chat" hidden><div id="lines" role="log" aria-label="Chat"></div><form id="say"><input id="msg" maxlength="140" autocomplete="off" aria-label="Chat message" placeholder="Press / to chat"><button>Send</button></form></div>
+  <div id="pad"><div><button data-k="left">Left</button><button data-k="right">Right</button></div><div class="few"><button data-a="use">In / out</button><button data-a="reset">Reset</button></div><div><button data-k="down">Brake</button><button data-k="hb">Drift</button><button data-k="nitro">Nitro</button><button data-k="up" class="go">Gas</button></div></div>
+</div>
+<script>const $=s=>document.querySelector(s);</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const say=t=>$('#load span').textContent=t;
+try{
+  const [core,...add]=await Promise.all(['three','three/addons/postprocessing/EffectComposer.js','three/addons/postprocessing/RenderPass.js','three/addons/postprocessing/GTAOPass.js','three/addons/postprocessing/UnrealBloomPass.js','three/addons/postprocessing/OutputPass.js','three/addons/postprocessing/ShaderPass.js','three/addons/geometries/RoundedBoxGeometry.js'].map(m=>import(m)));
+  window.THREE=Object.assign({},core,...add); await document.fonts.load('700 38px Barlow').catch(()=>{});
+  say('Building the island…'); await new Promise(r=>setTimeout(r,60));
+  for(const f of ['data','world','gfx','actors','net','game','online','ui']) await new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=f+'.js'; s.onload=ok; s.onerror=()=>no(new Error(f+'.js did not load')); document.body.append(s); });
+}catch(e){ console.error(e); say('The game did not load. Check your connection and reload.'); }
+</script>
+</body>
+</html>
